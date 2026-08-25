@@ -15,6 +15,7 @@ A production-ready URL shortening service with click analytics, built with **Fas
 - Redirect with full click tracking
 - Analytics: total clicks, unique visitors, last click timestamp
 - Visitor fingerprinting via privacy-safe SHA-256 hashing (no raw IPs stored)
+- In-memory sliding-window rate limiting (configurable via env)
 - Activate/deactivate short links
 - Auto-generated interactive API docs (Swagger UI & ReDoc)
 - Fully tested — unit & integration tests with pytest

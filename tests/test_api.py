@@ -1,3 +1,6 @@
+from app.main import app
+
+
 class TestCreateURL:
     def test_create_short_url(self, client):
         response = client.post("/api/urls", json={"target_url": "https://example.com"})
@@ -84,3 +87,23 @@ class TestMisc:
         assert response.status_code == 200
         keys = [item["key"] for item in response.json()]
         assert created_url["key"] in keys
+
+class TestRateLimit:
+    @staticmethod
+    def _get_middleware():
+        from app.middleware import RateLimitMiddleware
+        stack = app.middleware_stack
+        while stack is not None:
+            if isinstance(stack, RateLimitMiddleware):
+                return stack
+            stack = getattr(stack, "app", None)
+
+    def test_rate_limit_blocks_after_threshold(self, client, monkeypatch):
+        from app.config import settings
+        mw = self._get_middleware()
+        mw.requests.clear()
+        monkeypatch.setattr(settings, "rate_limit_requests", 3)
+        monkeypatch.setattr(settings, "rate_limit_window_seconds", 60)
+        statuses = [client.get("/health").status_code for _ in range(5)]
+        assert statuses == [200, 200, 200, 429, 429]
+        mw.requests.clear()
