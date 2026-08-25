@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_DATABASE_URL=sqlite:///./urls.db
+      - APP_BASE_URL=http://localhost:8000
+    volumes:
+      - sqlite-data:/code/data
+    restart: unless-stopped
+
+volumes:
+  sqlite-data:
