@@ -62,6 +62,21 @@ curl http://localhost:8000/api/stats/gh
 # {"key": "gh", "total_clicks": 42, "unique_visitors": 17, ...}
 ```
 
+Follow a short link and watch the redirect in action:
+
+```bash
+curl -i http://localhost:8000/gh | head -n 3
+# HTTP/1.1 307 Temporary Redirect
+# location: https://github.com
+```
+
+## 🧭 Roadmap
+
+- [x] Click analytics (total, unique visitors)
+- [x] Rate limiting with sliding window
+- [ ] Redis-backed rate limiter for horizontal scaling
+- [ ] Expiration dates for short links
+
 ## 🧪 Running Tests
 
 ```bash
